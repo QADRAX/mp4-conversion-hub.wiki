@@ -1,3 +1,4 @@
+
 # MP4 Conversion Hub – Configuration Reference
 
 This document contains a complete reference of environment variables used to configure the MP4 Conversion Hub application.
@@ -69,6 +70,14 @@ This document contains a complete reference of environment variables used to con
 
 ---
 
+## 🔔 Webhooks
+
+| Variable         | Default | Description |
+|------------------|---------|-------------|
+| `WEBHOOK_URL`    | —       | If set, a POST request with detailed processing results will be sent to this URL after every video job. |
+
+---
+
 ## 📄 Example `.env` File
 
 ```env
@@ -103,4 +112,7 @@ GEMINI_API_KEY=your-gemini-api-key
 TMDB_API_KEY=your-tmdb-api-key
 GEMINI_MODEL=gemini-2.0-flash
 LANGUAGE=es-ES
+
+# Webhooks
+WEBHOOK_URL=https://your-service.com/webhook-endpoint
 ```
