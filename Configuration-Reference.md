@@ -78,6 +78,15 @@ This document contains a complete reference of environment variables used to con
 
 ---
 
+## 🛡️ ClamAV Auto-Update
+
+| Variable              | Default       | Description |
+|-----------------------|---------------|-------------|
+| `DAILY_TASK_CRON`     | `0 2 * * *`   | Cron expression defining when the ClamAV DB update should run. |
+| `DAILY_TASK_TIMEZONE`| `UTC`         | Timezone to use for the scheduled update task (e.g. `Europe/Madrid`, `America/New_York`). |
+
+---
+
 ## 📄 Example `.env` File
 
 ```env
