@@ -116,3 +116,94 @@ LANGUAGE=es-ES
 # Webhooks
 WEBHOOK_URL=https://your-service.com/webhook-endpoint
 ```
+
+# 🌐 Supported Language Codes
+
+To customize the preferred language used in AI-based metadata enrichment, use the `LANGUAGE` environment variable.
+
+```env
+LANGUAGE=es-ES
+```
+
+The following language codes are supported:
+
+- **Afrikaans** (`af`): af-ZA
+- **Arabic** (`ar`): ar-AE, ar-BH, ar-EG, ar-IQ, ar-JO, ar-LY, ar-MA, ar-QA, ar-SA, ar-TD, ar-YE
+- **Belarusian** (`be`): be-BY
+- **Bulgarian** (`bg`): bg-BG
+- **Bengali** (`bn`): bn-BD
+- **Breton** (`br`): br-FR
+- **Catalan** (`ca`): ca-AD, ca-ES
+- **Chamorro** (`ch`): ch-GU
+- **Czech** (`cs`): cs-CZ
+- **Welsh** (`cy`): cy-GB
+- **Danish** (`da`): da-DK
+- **German** (`de`): de-AT, de-CH, de-DE
+- **Modern Greek** (`el`): el-CY, el-GR
+- **English** (`en`): en-AG, en-AU, en-BB, en-BZ, en-CA, en-CM, en-GB, en-GG, en-GH, en-GI, en-GY, en-IE, en-JM, en-KE, en-LC, en-MW, en-NZ, en-PG, en-TC, en-US, en-ZM, en-ZW
+- **Esperanto** (`eo`): eo-EO
+- **Spanish** (`es`): es-AR, es-CL, es-DO, es-EC, es-ES, es-GQ, es-GT, es-HN, es-MX, es-NI, es-PA, es-PE, es-PY, es-SV, es-UY
+- **Estonian** (`et`): et-EE
+- **Basque** (`eu`): eu-ES
+- **Persian** (`fa`): fa-IR
+- **Finnish** (`fi`): fi-FI
+- **French** (`fr`): fr-BF, fr-CA, fr-CD, fr-CI, fr-FR, fr-GF, fr-GP, fr-MC, fr-ML, fr-MU, fr-PF
+- **Irish** (`ga`): ga-IE
+- **Scottish Gaelic** (`gd`): gd-GB
+- **Galician** (`gl`): gl-ES
+- **Hebrew** (`he`): he-IL
+- **Hindi** (`hi`): hi-IN
+- **Croatian** (`hr`): hr-HR
+- **Hungarian** (`hu`): hu-HU
+- **Indonesian** (`id`): id-ID
+- **Italian** (`it`): it-IT, it-VA
+- **Japanese** (`ja`): ja-JP
+- **Georgian** (`ka`): ka-GE
+- **Kazakh** (`kk`): kk-KZ
+- **Kannada** (`kn`): kn-IN
+- **Korean** (`ko`): ko-KR
+- **Kirghiz** (`ky`): ky-KG
+- **Lithuanian** (`lt`): lt-LT
+- **Latvian** (`lv`): lv-LV
+- **Malayalam** (`ml`): ml-IN
+- **Marathi** (`mr`): mr-IN
+- **Malay** (`ms`): ms-MY, ms-SG
+- **Norwegian Bokmål** (`nb`): nb-NO
+- **Dutch** (`nl`): nl-BE, nl-NL
+- **Norwegian** (`no`): no-NO
+- **Panjabi** (`pa`): pa-IN
+- **Polish** (`pl`): pl-PL
+- **Portuguese** (`pt`): pt-AO, pt-BR, pt-MZ, pt-PT
+- **Romanian** (`ro`): ro-MD, ro-RO
+- **Russian** (`ru`): ru-RU
+- **Sinhala** (`si`): si-LK
+- **Slovak** (`sk`): sk-SK
+- **Slovenian** (`sl`): sl-SI
+- **Albanian** (`sq`): sq-AL, sq-XK
+- **Serbian** (`sr`): sr-ME, sr-RS
+- **Swedish** (`sv`): sv-SE
+- **Swahili** (`sw`): sw-TZ
+- **Tamil** (`ta`): ta-IN
+- **Telugu** (`te`): te-IN
+- **Thai** (`th`): th-TH
+- **Tagalog** (`tl`): tl-PH
+- **Turkish** (`tr`): tr-TR
+- **Ukrainian** (`uk`): uk-UA
+- **Urdu** (`ur`): ur-PK
+- **Vietnamese** (`vi`): vi-VN
+- **Chinese** (`zh`): zh-CN, zh-HK, zh-SG, zh-TW
+- **Zulu** (`zu`): zu-ZA
+
+# 🕑 Valid Timezones
+
+To define when the ClamAV update should run, set both `DAILY_TASK_CRON` and `DAILY_TASK_TIMEZONE`.
+
+You must provide a valid IANA timezone string. Some examples:
+
+- `UTC`
+- `Europe/Madrid`
+- `America/New_York`
+- `Asia/Tokyo`
+
+📖 Full list of valid timezones:  
+https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
