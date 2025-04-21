@@ -109,4 +109,3 @@ Supported Gemini models:
 
 - [Gemini API by Google](https://ai.google.dev/)
 - [TMDB Developer Portal](https://developer.themoviedb.org/)
-- [Example `.env` configuration](./MP4_Conversion_Hub_Config_Reference.md)
