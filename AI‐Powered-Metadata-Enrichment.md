@@ -2,80 +2,59 @@
 
 MP4 Conversion Hub includes an optional feature to automatically enrich your video files with accurate metadata using **Google Gemini AI** and **The Movie Database (TMDB)**.
 
-This document explains how it works, how to configure it, and what kind of metadata is generated.
+---
+
+## 🧠 How it works
+
+When a new video file is detected:
+
+1. Google Gemini is prompted with a smart query based on the filename (e.g., inception.mkv, breaking.bad.s01e01.mkv).
+
+2. Gemini analyzes the filename and context to determine if the file is a Movie or a TV Series episode, and extracts its title, season, episode, and year when applicable.
+
+3. Using the extracted information, the app queries The Movie Database (TMDB) to retrieve:
+   - Official titles
+   - Plot overviews
+   - Genres
+   - Release dates
+   - Ratings
+   - Poster and background images
+
+4. The combined metadata is saved in .nfo files and image assets, which are essential for systems like Jellyfin and Plex to automatically scrape and organize your library.
 
 ---
 
-## 🧠 Step 1: AI Classification with Gemini
+## 📂 Resulting Folder Structure
 
-When a video file is detected, and the antivirus scanner is passed, Google Gemini is used to **analyze the filename** and **classify** it as one of the following types:
-
-- 📽️ **Movie**
-- 📺 **TV Series Episode**
-
-Google Gemini uses the filename (e.g., `inception.mkv` or `breaking.bad.s01e01.mkv`) and other heuristics to determine the most likely content type and extract fields like:
-
-- `title`
-- `season` and `episode` (for TV shows)
-- `year` (for movies)
-
----
-
-## 🎬 Step 2: Metadata Enrichment via TMDB
-
-Once classified, the app queries the **TMDB API** to fetch accurate and structured metadata, including:
-
-| Field             | Description |
-|------------------|-------------|
-| `title`          | Official movie or series name |
-| `overview`       | Plot description |
-| `genres`         | List of genre names |
-| `release_date` / `first_air_date` | Premiere date |
-| `vote_average`   | Average rating |
-| `poster_path`    | Image URL for poster |
-| `backdrop_path`  | Image URL for background |
-| `original_language` | Original language |
-| `popularity`     | Popularity index on TMDB |
-
-This data is merged with the Gemini classification result and stored in a `.nfo` file alongside the converted MP4.
-
----
-
-## 🧾 Output `.nfo` Example
-
-For a movie:
-```json
-{
-  "title": "Inception",
-  "year": 2010,
-  "tmdb": {
-    "id": 27205,
-    "overview": "A thief who steals corporate secrets...",
-    "genres": ["Action", "Science Fiction"],
-    "release_date": "2010-07-15",
-    "poster_path": "/poster.jpg",
-    "vote_average": 8.3,
-    "original_language": "en"
-  }
-}
+After processing, your videos, metadata, and posters are organized into a clean and Jellyfin-ready structure:
 ```
-
-For a series episode:
-```json
-{
-  "title": "Breaking Bad",
-  "season": 1,
-  "episode": 1,
-  "tmdb": {
-    "id": 1396,
-    "overview": "A high school chemistry teacher turned methamphetamine producer...",
-    "genres": ["Drama"],
-    "first_air_date": "2008-01-20",
-    "poster_path": "/series-poster.jpg",
-    "vote_average": 9.5,
-    "original_language": "en"
-  }
-}
+📂 input        # Shared with SFTP and MP4 Hub (input files go here)
+📂 output       # Shared with Jellyfin and MP4 Hub
+    📄 history.json
+    📂 movies
+    └── 📂 Gladiator (2000)
+        📄 Gladiator.2000.mp4
+        📄 Gladiator.2000.nfo
+        📄 Gladiator.2000-poster.jpg
+    📂 series
+    └── 📂 Breaking Bad
+        📄 tvshow.nfo                     # Metadata for the entire series
+        📄 poster.jpg                     # Poster for the entire series
+        📂 Season 01
+            📄 season01.nfo               # Metadata for Season 1
+            📄 season01-poster.jpg        # Poster for Season 1
+            📄 BreakingBad.S01E01.mp4
+            📄 BreakingBad.S01E01.nfo
+            📄 BreakingBad.S01E01-poster.jpg
+            📄 BreakingBad.S01E02.mp4
+            📄 BreakingBad.S01E02.nfo
+            📄 BreakingBad.S01E02-poster.jpg
+        📂 Season 02
+            📄 season02.nfo
+            📄 season02-poster.jpg
+            📄 BreakingBad.S02E01.mp4
+            📄 BreakingBad.S02E01.nfo
+            📄 BreakingBad.S02E01-poster.jpg
 ```
 
 ---
